@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Christmas Surprise</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0b1d2a;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .page {
+        display: none;
+        min-height: 100vh;
+        padding: 40px 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .active {
+        display: block;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #ff3c3c;
+        color: white;
+        margin-top: 20px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: none;
+        margin-top: 15px;
+    }
+
+    .emoji {
+        font-size: 160px;
+        margin-top: 20vh;
+    }
+
+    /* Snowfall */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        color: white;
+        font-size: 1em;
+        user-select: none;
+        pointer-events: none;
+        animation: fall linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div id="page1" class="page active">
+    <h1>🎄 Merry Christmas 🎄</h1>
+    <p>Ek chhota sa surprise…</p>
+    <button onclick="goToPage(2)">Open Letter 🎁</button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="page">
+    <h2>For You, My Brother 🤍</h2>
+    <p>
+        Ye sirf Christmas message nahi hai,<br>
+        ye humari dosti ka proof hai.<br><br>
+
+        Random hasi ho ya serious baatein,<br>
+        tu hamesha mere saath raha hai.<br>
+        Kabhi judge nahi kiya,<br>
+        bas samjha hai.<br><br>
+
+        Kuch friendships time ke saath fade ho jaati hain,<br>
+        par kuch bas chalti rehti hain —<br>
+        bina reason, bina condition.<br><br>
+
+        Ye wali dosti wahi type ki hai.<br>
+        Simple. Real. <b>Forever.</b>
+    </p>
+
+    <p><b>“Mera naam batao to tumhare liye ek special gift 🎁”</b></p>
+
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button onclick="checkPassword()">Submit</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- Page 3 -->
+<div id="page3" class="page">
+    <div class="emoji">🖕</div>
+</div>
+
+<script>
+function goToPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+}
+
+function checkPassword() {
+    const pass = document.getElementById('password').value;
+    if (pass === "mango") {
+        goToPage(3);
+    } else {
+        document.getElementById('error').innerText = "Wrong password 😏";
+    }
+}
+
+/* Snow Generator */
+function createSnowflake() {
+    const snowflake = document.createElement("div");
+    snowflake.classList.add("snowflake");
+    snowflake.innerHTML = "❄";
+    snowflake.style.left = Math.random() * window.innerWidth + "px";
+    snowflake.style.animationDuration = (3 + Math.random() * 5) + "s";
+    snowflake.style.opacity = Math.random();
+    snowflake.style.fontSize = (10 + Math.random() * 20) + "px";
+
+    document.body.appendChild(snowflake);
+
+    setTimeout(() => {
+        snowflake.remove();
+    }, 8000);
+}
+
+setInterval(createSnowflake, 200);
+</script>
+
+</body>
+</html>
